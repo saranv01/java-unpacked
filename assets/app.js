@@ -176,7 +176,7 @@
         <div class="stat"><b>${s.qz}</b><span>practice questions</span></div>
       </section>
       <section class="tour">
-        <div class="sec-title"><div><h2>See it in action</h2><p>A 35-second demo of a lesson, the interview questions and practice.</p></div></div>
+        <div class="sec-title"><div><h2>See it in action</h2><p>A 30-second demo of a lesson, the interview questions and practice.</p></div></div>
         <div class="tour-frame card"><video id="tour-video" controls playsinline preload="none" poster="media/tour-poster.jpg"><source src="media/java-unpacked-tour.mp4" type="video/mp4"></video></div>
       </section>
       <div class="sec-title"><div><h2>The course</h2><p>Work top to bottom, or jump straight to what your next interview will ask.</p></div></div>
