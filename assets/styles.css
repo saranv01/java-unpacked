@@ -417,6 +417,11 @@ body.drawer .drawer-bg { display: block; position: fixed; inset: 61px 0 0; backg
 .feature p { margin: 0; color: var(--ink2); font-size: 14px; }
 .foot { border-top: 1px solid var(--line); margin-top: 50px; padding: 24px 0 0; color: var(--ink3); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
+/* tour video */
+.tour { margin: 0 0 48px; }
+.tour-frame { overflow: hidden; padding: 0; aspect-ratio: 16 / 9; background: #14120f; }
+.tour-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #14120f; }
+
 /* practice & cheats */
 .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; align-items: start; }
 .qgrid .quiz-q .src { font-size: 12px; color: var(--ink3); margin-bottom: 6px; }
@@ -517,8 +522,8 @@ svg.iso text { font-family: var(--mono); }
 .iso .edge .elbl rect { fill: var(--card); stroke: var(--line2); }
 .iso .edge .elbl text { fill: var(--ink2); font-size: 11px; font-weight: 600; }
 .iso .edge .elbl { transition: transform .7s cubic-bezier(.2, .8, .2, 1); animation: fadein .5s both; }
-.iso .ah { fill: var(--iso-stroke); }
-.iso .ah-ref { fill: var(--blue); } .iso .ah-hot { fill: var(--accent); } .iso .ah-ok { fill: var(--green); } .iso .ah-bad { fill: var(--red); }
+.ah { fill: var(--iso-stroke); }
+.ah-ref { fill: var(--blue); } .ah-hot { fill: var(--accent); } .ah-ok { fill: var(--green); } .ah-bad { fill: var(--red); }
 
 @media (prefers-reduced-motion: reduce) {
   .iso .nd, .iso .pop, .iso .edge path.ln, .iso .edge .elbl { transition: none !important; animation: none !important; }

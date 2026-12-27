@@ -163,7 +163,7 @@
           <p class="lead">See how Java really works. Step through animated diagrams of the JVM, the heap, HashMap buckets, the Java Memory Model and the garbage collector — one small idea at a time. Built for intermediate to advanced developers and for the interview room.</p>
           <div class="btns">
             <a class="btn primary" href="#/learn/${cont ? cont.id + '/' + ((P.last.step || 0) + 1) : LESSONS[0].id}">${cont ? 'Continue: ' + esc(cont.title) : 'Start learning'} ${I.right}</a>
-            <a class="btn" href="#/interview">${I.chat} Interview prep</a>
+            <button class="btn" data-act="tour">${I.play} Watch the demo</button>
           </div>
         </div>
         <div class="hero-art card" id="hero-art"><div class="cap"><span><b id="hero-t"></b></span><span class="pips" id="hero-pips"></span></div></div>
@@ -174,6 +174,10 @@
         <div class="stat"><b>${s.steps}</b><span>animated steps</span></div>
         <div class="stat"><b>${s.iq}</b><span>interview questions</span></div>
         <div class="stat"><b>${s.qz}</b><span>practice questions</span></div>
+      </section>
+      <section class="tour">
+        <div class="sec-title"><div><h2>See it in action</h2><p>A 35-second demo of a lesson, the interview questions and practice.</p></div></div>
+        <div class="tour-frame card"><video id="tour-video" controls playsinline preload="none" poster="media/tour-poster.jpg"><source src="media/java-unpacked-tour.mp4" type="video/mp4"></video></div>
       </section>
       <div class="sec-title"><div><h2>The course</h2><p>Work top to bottom, or jump straight to what your next interview will ask.</p></div></div>
       <section class="modgrid">${JU.modules.map((m) => {
@@ -455,6 +459,10 @@
     else if (act === 'reset-all') { if (confirm('Reset all progress, quiz answers and known questions?')) { P = { done: {}, last: null, quiz: {}, known: {} }; save(); render(); } }
     else if (act === 'expand') { const open = a.dataset.open !== '1'; $$('details.qa').forEach((d) => (d.open = open)); a.dataset.open = open ? '1' : '0'; a.textContent = open ? 'Collapse all' : 'Expand all'; }
     else if (act === 'print') window.print();
+    else if (act === 'tour') {
+      const v = $('#tour-video');
+      if (v) { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { v.play(); } catch (err) {} }
+    }
   });
   document.addEventListener('click', (e) => { if (e.target.closest('.side a')) document.body.classList.remove('drawer'); });
 
