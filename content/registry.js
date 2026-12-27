@@ -17,8 +17,9 @@ window.JU = {
   config: {
     name: 'Java Unpacked',
     tagline: 'How Java really works, step by step',
-    author: 'Your Name',
-    authorUrl: '#',
+    // Footer credit: uncomment and fill in to show "Made by ..." on every page.
+    // author: 'Saran',
+    // authorUrl: 'https://github.com/saranv01',
     showcase: 'hashmap',
   },
   // Screen-friendly placement: column c moves right, row r moves down.

@@ -25,10 +25,9 @@ Opening `index.html` directly from disk also works in most browsers.
 **Vercel:** `npx vercel` in this folder (or import the repo; framework preset "Other", no build command, output directory `.`).
 **Netlify / GitHub Pages / Cloudflare Pages:** publish the folder as-is.
 
-Before you advertise it:
+Live at https://java-unpacked.vercel.app (auto-deploys from `main`).
 
-1. Set your name and link in `content/registry.js` (`JU.config.author`, `authorUrl`).
-2. In `index.html`, change `og:image` and `twitter:image` to the absolute URL of `og.png` (e.g. `https://your-domain.com/og.png`). Social sites ignore relative image URLs.
+Optional: to show a "Made by" credit in the footer, uncomment `author` and `authorUrl` in `content/registry.js`. If you move to a custom domain, update `og:url`, `og:image` and `twitter:image` in `index.html`.
 
 ## Project layout
 

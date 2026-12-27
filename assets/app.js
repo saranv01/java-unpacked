@@ -117,7 +117,7 @@
   }
 
   function footer() {
-    return `<footer class="foot"><span>${esc(CFG.name)} · Java 17 · Built for developers who want to know <em>why</em>.</span><span>Made by <a href="${esc(CFG.authorUrl)}">${esc(CFG.author)}</a></span></footer>`;
+    return `<footer class="foot"><span>${esc(CFG.name)} · Java 17 · Built for developers who want to know <em>why</em>.</span>${CFG.author ? `<span>Made by <a href="${esc(CFG.authorUrl || '#')}">${esc(CFG.author)}</a></span>` : ''}</footer>`;
   }
 
   /* ---------------------------------------------------------- router */
