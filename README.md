@@ -1,11 +1,27 @@
 # Java Unpacked
 
-An interactive Java 17 course: every idea is an animated isometric diagram you step through, with the code, a live state panel, interview questions and a quiz beside it.
+An interactive interview-prep site: every idea is an animated isometric diagram you step through, with the code, a live state panel, interview questions and a quiz beside it. It is organised in **tracks**, each on its own page linked from the header:
+
+| Track | Page | Status |
+|---|---|---|
+| Java 17 internals | `/` | 12 modules, 59 lessons |
+| Low-level design (LLD) | `/lld/` | 4 modules, 20 lessons |
+| Spring for development | `/spring/` | coming soon |
+
+### Java track
 
 - 12 modules, 59 lessons, 347 animated steps
 - 136 interview questions with model answers, 77 practice questions
 - Practice, Interview, Cheatsheets (printable) and Progress pages
 - Light and dark themes, keyboard navigation (← →, Ctrl K search), mobile layout
+
+### LLD track
+
+- Foundations (the LLD round, UML relationships, composition over inheritance), SOLID (one lesson per principle), design patterns (factory, observer, state, command, chain of responsibility, adapter and facade) and machine-coding problems (parking lot, LRU cache, elevator, BookMyShow, rate limiter, vending machine)
+- 110 animated steps, 40 interview questions, 22 practice questions, all code in Java 17
+
+### Both
+
 - Plain HTML, CSS and JavaScript. No build step, no dependencies, no tracking. Progress is saved in the browser's localStorage.
 
 ## Run locally
@@ -18,7 +34,7 @@ python -m http.server 8080     # or: npx serve .
 # open http://localhost:8080
 ```
 
-Opening `index.html` directly from disk also works in most browsers.
+Opening `index.html` directly from disk also works in most browsers. The LLD track is at `http://localhost:8080/lld/`.
 
 ## Deploy
 
@@ -27,7 +43,7 @@ Opening `index.html` directly from disk also works in most browsers.
 
 Live at https://java-unpacked.vercel.app (auto-deploys from `main`).
 
-Optional: to show a "Made by" credit in the footer, uncomment `author` and `authorUrl` in `content/registry.js`. If you move to a custom domain, update `og:url`, `og:image` and `twitter:image` in `index.html`.
+Optional: to show a "Made by" credit in the footer, uncomment `author` and `authorUrl` in `content/registry.js`. If you move to a custom domain, update the `canonical`, `og:url`, `og:image` and `twitter:image` tags in `index.html` and `lld/index.html`, plus `sitemap.xml` and `robots.txt`.
 
 ## Project layout
 
@@ -37,9 +53,12 @@ assets/styles.css       design system (light + dark)
 assets/iso.js           isometric diagram engine
 assets/highlight.js     Java syntax highlighter
 assets/app.js           router, lesson player, practice, interview, cheatsheets, progress, search
-content/registry.js     config + JU.mod / JU.lesson registration
-content/01-jvm.js …     one file per module
-og.png, favicon.svg
+content/registry.js     site config, track list, JU.mod / JU.lesson registration
+content/01-jvm.js …     Java track: one file per module
+lld/index.html          LLD track page (same engine, own meta tags)
+lld/track.js            LLD track config: home copy, storage key, labels
+lld/content/*.js        LLD track: one file per module
+sitemap.xml, robots.txt, og.png, favicon.svg
 ```
 
 ## Adding or editing a lesson
@@ -76,4 +95,11 @@ JU.lesson({
 - **highlights:** `hl: ['substring', 'from..to']` matches code lines by text, so edits to the code do not break them. Line numbers (`'3-5'`) also work.
 - Kind, label and move changes carry forward to later steps; `hot`, `hl` and `code` apply to one step only.
 
-New module: add `JU.mod({ id, n, title, blurb })` at the top of a new file in `content/` and add a `<script>` tag for it in `index.html`.
+New module: add `JU.mod({ id, n, title, blurb })` at the top of a new file in `content/` (or `lld/content/`) and add a `<script>` tag for it in that track's `index.html`.
+
+## Adding a track (for example Spring)
+
+1. Copy `lld/` to `spring/`, empty `spring/content/`, and edit the meta tags in `spring/index.html`.
+2. In `spring/track.js` set `track: 'spring'`, a new `store` key (progress is saved per track) and the home page copy.
+3. In `content/registry.js`, change the Spring entry in `tracks` from `soon: true` to `path: 'spring/'`.
+4. Add the page to `sitemap.xml`.

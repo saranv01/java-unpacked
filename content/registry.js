@@ -22,6 +22,13 @@ window.JU = {
     // authorUrl: 'https://github.com/saranv01',
     showcase: 'hashmap',
   },
+  // Tracks: each one is its own page (its own folder and content files) linked from the header.
+  // To add one: make a folder like lld/, copy lld/index.html, and add an entry here.
+  tracks: [
+    { id: 'java', label: 'Java', path: '', title: 'Java 17 internals', blurb: 'The JVM, memory, collections, streams and concurrency, step by step.' },
+    { id: 'lld', label: 'LLD', path: 'lld/', title: 'Low-level design', blurb: 'SOLID, UML, design patterns and classic machine-coding problems like parking lot, elevator and BookMyShow.' },
+    { id: 'spring', label: 'Spring', soon: true, title: 'Spring for development', blurb: 'Beans, dependency injection, Spring Boot auto-configuration, transactions and REST, the way they actually work.' },
+  ],
   // Screen-friendly placement: column c moves right, row r moves down.
   // One column = 52px, one row = 30px. A 3x2 box is ~2.5 cols wide, ~2.5 rows tall.
   at(c, r) { return [+(c + r).toFixed(3), +(r - c).toFixed(3)]; },

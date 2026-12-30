@@ -22,7 +22,10 @@
   LESSONS.forEach((l, i) => { l._i = i; });
 
   /* ---------------------------------------------------------- storage */
-  const KEY = 'ju-progress-v1';
+  const KEY = CFG.store || 'ju-progress-v1';
+  const ROOT = CFG.root || '';
+  const TRACK = CFG.track || 'java';
+  const HOME = CFG.home || {};
   let P = { done: {}, last: null, quiz: {}, known: {} };
   try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
@@ -94,12 +97,41 @@
     return `<header class="top">
       <button class="icon-btn menu-btn" data-act="drawer" aria-label="Course contents">${I.menu}</button>
       <a class="brand" href="#/" aria-label="${esc(CFG.name)} home">${logo}<span>Java <mark>Unpacked</mark></span></a>
+      ${trackNav()}
       <nav class="nav" aria-label="Sections">${nav.map(([k, h, ic, t]) => `<a href="${h}" class="${active === k ? 'on' : ''}" title="${t}">${ic}<span>${t}</span></a>`).join('')}</nav>
       <div class="grow"></div>
-      <button class="search-btn" data-act="search" aria-label="Search lessons">${I.search}<span>Search topics, APIs…</span><kbd>Ctrl K</kbd></button>
+      <button class="search-btn" data-act="search" aria-label="Search lessons">${I.search}<span>${esc(CFG.searchShort || 'Search topics, APIs…')}</span><kbd>Ctrl K</kbd></button>
       <button class="icon-btn" data-act="theme" aria-label="Switch to the ${dark ? 'light' : 'dark'} theme">${dark ? I.sun : I.moon}</button>
     </header>` + sidebar(curId);
   }
+
+  // Track switcher: each track (Java, LLD, Spring…) is its own page with its own course.
+  function trackHref(t) {
+    const path = ROOT + (t.path || '');
+    if (location.protocol === 'file:') return path + 'index.html';
+    return path || './';
+  }
+  function trackNav() {
+    const tracks = JU.tracks || [];
+    if (tracks.length < 2) return '';
+    return `<nav class="tracks" aria-label="Tracks">${tracks.map((t) => t.soon
+      ? `<span class="soon" title="${esc(t.title)}: coming soon">${esc(t.label)}<small>soon</small></span>`
+      : `<a href="${esc(trackHref(t))}" class="${t.id === TRACK ? 'on' : ''}" title="${esc(t.title)}" ${t.id === TRACK ? 'aria-current="page"' : ''}>${esc(t.label)}</a>`).join('')}</nav>`;
+  }
+  function tracksSection() {
+    const others = (JU.tracks || []).filter((t) => t.id !== TRACK);
+    if (!others.length) return '';
+    return `<div class="sec-title"><div><h2>More tracks</h2><p>Same step-through diagrams, different interview rounds.</p></div></div>
+      <section class="trackgrid">${others.map((t) => t.soon
+        ? `<div class="card trackcard soon"><span class="tag">Coming soon</span><h3>${esc(t.title)}</h3><p>${esc(t.blurb || '')}</p></div>`
+        : `<a class="card trackcard" href="${esc(trackHref(t))}"><span class="tag">Open track ${I.right}</span><h3>${esc(t.title)}</h3><p>${esc(t.blurb || '')}</p></a>`).join('')}</section>`;
+  }
+  // keep the drawer and sticky panels below the header, whatever its height
+  function setTopH() {
+    const top = document.querySelector('.top');
+    if (top) document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', setTopH);
 
   function sidebar(currentId) {
     const cur = currentId && byId[currentId];
@@ -117,7 +149,7 @@
   }
 
   function footer() {
-    return `<footer class="foot"><span>${esc(CFG.name)} · Java 17 · Built for developers who want to know <em>why</em>.</span>${CFG.author ? `<span>Made by <a href="${esc(CFG.authorUrl || '#')}">${esc(CFG.author)}</a></span>` : ''}</footer>`;
+    return `<footer class="foot"><span>${esc(CFG.name)} · ${esc(CFG.footNote || 'Java 17')} · Built for developers who want to know <em>why</em>.</span>${CFG.author ? `<span>Made by <a href="${esc(CFG.authorUrl || '#')}">${esc(CFG.author)}</a></span>` : ''}</footer>`;
   }
 
   /* ---------------------------------------------------------- router */
@@ -140,6 +172,7 @@
     ctrl && ctrl.destroy(); ctrl = null;
     const views = { home: renderHome, practice: renderPractice, interview: renderInterview, cheatsheets: renderCheats, progress: renderProgress };
     (views[r.view] || renderHome)(r);
+    setTopH();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', render);
@@ -158,12 +191,12 @@
     app.innerHTML = header('') + `<div class="page">
       <section class="hero">
         <div>
-          <span class="eyebrow"><i></i>Java 17 · ${s.lessons} interactive lessons</span>
-          <h1>Java,<br><em>unpacked.</em></h1>
-          <p class="lead">See how Java really works. Step through animated diagrams of the JVM, the heap, HashMap buckets, the Java Memory Model and the garbage collector — one small idea at a time. Built for intermediate to advanced developers and for the interview room.</p>
+          <span class="eyebrow"><i></i>${esc(HOME.eyebrow || 'Java 17')} · ${s.lessons} interactive lessons</span>
+          <h1>${HOME.h1 || 'Java,<br><em>unpacked.</em>'}</h1>
+          <p class="lead">${HOME.lead || 'See how Java really works. Step through animated diagrams of the JVM, the heap, HashMap buckets, the Java Memory Model and the garbage collector — one small idea at a time. Built for intermediate to advanced developers and for the interview room.'}</p>
           <div class="btns">
             <a class="btn primary" href="#/learn/${cont ? cont.id + '/' + ((P.last.step || 0) + 1) : LESSONS[0].id}">${cont ? 'Continue: ' + esc(cont.title) : 'Start learning'} ${I.right}</a>
-            <button class="btn" data-act="tour">${I.play} Watch the demo</button>
+            ${HOME.video === false ? `<a class="btn" href="#/interview">${I.chat} Interview questions</a>` : `<button class="btn" data-act="tour">${I.play} Watch the demo</button>`}
           </div>
         </div>
         <div class="hero-art card" id="hero-art"><div class="cap"><span><b id="hero-t"></b></span><span class="pips" id="hero-pips"></span></div></div>
@@ -175,11 +208,11 @@
         <div class="stat"><b>${s.iq}</b><span>interview questions</span></div>
         <div class="stat"><b>${s.qz}</b><span>practice questions</span></div>
       </section>
-      <section class="tour">
+      ${HOME.video === false ? '' : `<section class="tour">
         <div class="sec-title"><div><h2>See it in action</h2><p>A 30-second demo of a lesson, the interview questions and practice.</p></div></div>
-        <div class="tour-frame card"><video id="tour-video" controls playsinline preload="none" poster="media/tour-poster.jpg"><source src="media/java-unpacked-tour.mp4" type="video/mp4"></video></div>
-      </section>
-      <div class="sec-title"><div><h2>The course</h2><p>Work top to bottom, or jump straight to what your next interview will ask.</p></div></div>
+        <div class="tour-frame card"><video id="tour-video" controls playsinline preload="none" poster="${ROOT}media/tour-poster.jpg"><source src="${ROOT}media/java-unpacked-tour.mp4" type="video/mp4"></video></div>
+      </section>`}
+      <div class="sec-title"><div><h2>The course</h2><p>${esc(HOME.courseLead || 'Work top to bottom, or jump straight to what your next interview will ask.')}</p></div></div>
       <section class="modgrid">${JU.modules.map((m) => {
         const done = m.lessons.filter((l) => P.done[l.id]).length;
         return `<a class="card modcard" href="#/learn/${m.lessons[0] ? m.lessons[0].id : ''}">
@@ -190,10 +223,11 @@
         </a>`;
       }).join('')}</section>
       <section class="features">
-        <div class="card feature"><div class="fi">${I.layers}</div><h3>Diagrams that move</h3><p>Every lesson is a sequence of small steps. Objects appear on the heap, references re-point, threads race — you watch it happen instead of imagining it.</p></div>
-        <div class="card feature"><div class="fi">${I.cpu}</div><h3>Interview-grade depth</h3><p>Not just what an API does, but why: hash spreading, treeification, happens-before, safe publication, G1 regions. Each lesson ends with the questions interviewers actually ask.</p></div>
-        <div class="card feature"><div class="fi">${I.trophy}</div><h3>Practice and recall</h3><p>${s.qz} predict-the-output and concept questions, ${s.iq} interview answers you can mark as known, and printable cheatsheets for the night before.</p></div>
+        <div class="card feature"><div class="fi">${I.layers}</div><h3>Diagrams that move</h3><p>${HOME.f1 || 'Every lesson is a sequence of small steps. Objects appear on the heap, references re-point, threads race — you watch it happen instead of imagining it.'}</p></div>
+        <div class="card feature"><div class="fi">${I.cpu}</div><h3>Interview-grade depth</h3><p>${HOME.f2 || 'Not just what an API does, but why: hash spreading, treeification, happens-before, safe publication, G1 regions. Each lesson ends with the questions interviewers actually ask.'}</p></div>
+        <div class="card feature"><div class="fi">${I.trophy}</div><h3>Practice and recall</h3><p>${s.qz} ${esc(HOME.f3 || 'predict-the-output and concept questions')}, ${s.iq} interview answers you can mark as known, and printable cheatsheets for the night before.</p></div>
       </section>
+      ${tracksSection()}
       ${footer()}
     </div>`;
     // hero autoplay
@@ -272,7 +306,7 @@
         const src = codeFor(Math.max(cur, 0)).replace(/^\n/, '').replace(/\s+$/, '');
         const hl = HL.lines(sts[Math.max(cur, 0)].hl, src);
         body.innerHTML = `<pre class="code ${hl.size ? 'has-hl' : ''}" id="codepre">${HL.highlight(src).map((ln, i) => `<span class="ln ${hl.has(i + 1) ? 'hl' : ''}">${ln || ' '}</span>`).join('')}</pre>
-          <div class="code-foot"><span>Java 17</span><button data-act="copy">Copy</button></div>`;
+          <div class="code-foot"><span>${esc(CFG.lang || 'Java 17')}</span><button data-act="copy">Copy</button></div>`;
         const first = $('.ln.hl', body);
         if (first) { const pre = $('#codepre'); pre.scrollTop = Math.max(0, first.offsetTop - pre.clientHeight / 3); }
       } else if (tab === 'iq') {
@@ -483,7 +517,7 @@
     currentQuizSet = [];
     mods.forEach((m) => m.lessons.forEach((l) => (l.quiz || []).forEach((q, i) => currentQuizSet.push([l.id + ':' + i, q, l]))));
     app.innerHTML = header('practice') + `<div class="page">
-      <h1>Practice</h1><p class="lead">Predict the output, spot the bug, pick the right collection. Answers are saved in this browser, so you can come back and see what you missed.</p>
+      <h1>Practice</h1><p class="lead">${esc(CFG.practiceLead || 'Predict the output, spot the bug, pick the right collection.')} Answers are saved in this browser, so you can come back and see what you missed.</p>
       ${filters('practice', r.a)}${scoreBar(currentQuizSet)}
       <div class="qgrid">${currentQuizSet.map(([k, q, l]) => quizItem(q, k, `<div class="src">${modOf(l).n} · <a href="#/learn/${l.id}">${esc(l.title)}</a></div>`)).join('')}</div>
       ${footer()}</div>`;
@@ -494,7 +528,7 @@
     const mods = r.a ? JU.modules.filter((m) => m.id === r.a) : JU.modules;
     const total = LESSONS.reduce((a, l) => a + (l.iq || []).length, 0);
     app.innerHTML = header('interview') + `<div class="page">
-      <h1>Interview prep</h1><p class="lead">${total} questions with model answers, from "what does <code style="font-size:.85em">equals</code> promise?" to "why is double-checked locking broken without <code style="font-size:.85em">volatile</code>?". Say your answer out loud first, then open the card. You have marked <b id="known-count">${Object.keys(P.known).length}</b> as known.</p>
+      <h1>Interview prep</h1><p class="lead">${total} questions with model answers, ${CFG.interviewRange || 'from "what does <code style="font-size:.85em">equals</code> promise?" to "why is double-checked locking broken without <code style="font-size:.85em">volatile</code>?"'}. Say your answer out loud first, then open the card. You have marked <b id="known-count">${Object.keys(P.known).length}</b> as known.</p>
       ${filters('interview', r.a)}
       <div style="margin:-6px 0 16px"><button class="btn" data-act="expand">Expand all</button></div>
       ${mods.map((m) => {
@@ -550,7 +584,7 @@
     if ($('.palette-bg')) return;
     const bg = document.createElement('div');
     bg.className = 'palette-bg';
-    bg.innerHTML = `<div class="palette" role="dialog" aria-label="Search"><input placeholder="Search lessons: HashMap, volatile, records, G1…" aria-label="Search"><ul></ul></div>`;
+    bg.innerHTML = `<div class="palette" role="dialog" aria-label="Search"><input placeholder="${esc(CFG.searchHint || 'Search lessons: HashMap, volatile, records, G1…')}" aria-label="Search"><ul></ul></div>`;
     document.body.appendChild(bg);
     const inp = $('input', bg), ul = $('ul', bg);
     let sel = 0, results = [];
