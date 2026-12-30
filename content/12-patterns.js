@@ -1,6 +1,6 @@
 (function () {
   const N = JU.N;
-  JU.mod({ id: 'patterns', n: '12', title: 'Design Patterns in Modern Java', blurb: 'Singleton, Builder, Strategy and Decorator the way they look with Java 17, lambdas and records.' });
+  JU.mod({ id: 'patterns', n: '12', title: 'Design Patterns in Modern Java', blurb: 'Singleton, Builder, Strategy and Decorator the way they look with modern Java, lambdas and records.' });
 
   /* ------------------------------------------------------------ singleton */
   JU.lesson({

@@ -4,9 +4,9 @@ An interactive interview-prep site: every idea is an animated isometric diagram 
 
 | Track | Page | Status |
 |---|---|---|
-| Java 17 internals | `/` | 12 modules, 59 lessons |
+| Java internals | `/` | 12 modules, 59 lessons |
 | Low-level design (LLD) | `/lld/` | 4 modules, 20 lessons |
-| Spring for development | `/spring/` | coming soon |
+| Spring for development | `/spring/` | 3 modules, 10 lessons (foundations) |
 
 ### Java track
 
@@ -18,9 +18,14 @@ An interactive interview-prep site: every idea is an animated isometric diagram 
 ### LLD track
 
 - Foundations (the LLD round, UML relationships, composition over inheritance), SOLID (one lesson per principle), design patterns (factory, observer, state, command, chain of responsibility, adapter and facade) and machine-coding problems (parking lot, LRU cache, elevator, BookMyShow, rate limiter, vending machine)
-- 110 animated steps, 40 interview questions, 22 practice questions, all code in Java 17
+- 110 animated steps, 40 interview questions, 22 practice questions, all code in Java
 
-### Both
+### Spring track
+
+- Spring Core (IoC and dependency injection, declaring beans, scopes and lifecycle), Spring Boot (auto-configuration, configuration and profiles) and Web & Data (request flow, REST APIs, error handling, Spring Data JPA, `@Transactional`)
+- Foundations only: 50 animated steps, 19 interview questions, 10 practice questions
+
+### All tracks
 
 - Plain HTML, CSS and JavaScript. No build step, no dependencies, no tracking. Progress is saved in the browser's localStorage.
 
@@ -34,7 +39,7 @@ python -m http.server 8080     # or: npx serve .
 # open http://localhost:8080
 ```
 
-Opening `index.html` directly from disk also works in most browsers. The LLD track is at `http://localhost:8080/lld/`.
+Opening `index.html` directly from disk also works in most browsers. The LLD track is at `http://localhost:8080/lld/` and the Spring track at `http://localhost:8080/spring/`.
 
 ## Deploy
 
@@ -43,7 +48,7 @@ Opening `index.html` directly from disk also works in most browsers. The LLD tra
 
 Live at https://java-unpacked.vercel.app (auto-deploys from `main`).
 
-Optional: to show a "Made by" credit in the footer, uncomment `author` and `authorUrl` in `content/registry.js`. If you move to a custom domain, update the `canonical`, `og:url`, `og:image` and `twitter:image` tags in `index.html` and `lld/index.html`, plus `sitemap.xml` and `robots.txt`.
+Optional: to show a "Made by" credit in the footer, uncomment `author` and `authorUrl` in `content/registry.js`. If you move to a custom domain, update the `canonical`, `og:url`, `og:image` and `twitter:image` tags in every track's `index.html`, plus `sitemap.xml` and `robots.txt`.
 
 ## Project layout
 
@@ -58,6 +63,7 @@ content/01-jvm.js …     Java track: one file per module
 lld/index.html          LLD track page (same engine, own meta tags)
 lld/track.js            LLD track config: home copy, storage key, labels
 lld/content/*.js        LLD track: one file per module
+spring/                 Spring track (same layout as lld/)
 sitemap.xml, robots.txt, og.png, favicon.svg
 ```
 
@@ -97,9 +103,9 @@ JU.lesson({
 
 New module: add `JU.mod({ id, n, title, blurb })` at the top of a new file in `content/` (or `lld/content/`) and add a `<script>` tag for it in that track's `index.html`.
 
-## Adding a track (for example Spring)
+## Adding a track
 
-1. Copy `lld/` to `spring/`, empty `spring/content/`, and edit the meta tags in `spring/index.html`.
-2. In `spring/track.js` set `track: 'spring'`, a new `store` key (progress is saved per track) and the home page copy.
-3. In `content/registry.js`, change the Spring entry in `tracks` from `soon: true` to `path: 'spring/'`.
+1. Copy `lld/` to a new folder (for example `python/`), empty its `content/`, and edit the meta tags in its `index.html`.
+2. In its `track.js` set `track`, a new `store` key (progress is saved per track) and the home page copy.
+3. Add an entry to `tracks` in `content/registry.js` with its `path` (or `soon: true` to show it as coming soon).
 4. Add the page to `sitemap.xml`.

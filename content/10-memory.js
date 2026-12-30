@@ -182,7 +182,7 @@ for (Request r : requests) {
       { q: 'G1 vs ZGC?', lvl: 'adv', a: 'G1 targets a configurable pause goal (default 200 ms) and does evacuation in stop-the-world pauses. ZGC performs marking and relocation concurrently using load barriers and colored pointers, keeping pauses around 1 ms independent of heap size, at the cost of some throughput. ZGC suits latency-critical apps and very large heaps.' },
     ],
     quiz: [
-      { q: 'Which collector is the default in Java 17 on a normal server-class machine?', o: ['Serial', 'Parallel', 'G1', 'ZGC'], a: 2, x: 'G1 has been the default since Java 9.' },
+      { q: 'Which collector is the default on a normal server-class machine?', o: ['Serial', 'Parallel', 'G1', 'ZGC'], a: 2, x: 'G1 has been the default since Java 9.' },
     ],
   });
 

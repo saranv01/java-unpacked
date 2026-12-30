@@ -48,7 +48,7 @@ void showCheckout(UiFactory ui) {                    // never mixes web and mobi
         p: 'When business code writes `if (pref == SMS) new Sms(gateway) else ...` it knows every concrete class and how to build each one, including their dependencies. Repeat that in five flows and adding WhatsApp touches all five.',
         v: { 'classes OrderFlow knows': '3 + their dependencies' } },
       { t: 'A factory decides', k: 'code', show: 'cl f e s p', e: 'cl>f|of(SMS)|hot;f>e|creates;f>s|creates|ok;f>p|creates', hot: 'f', ks: { s: 'ok' }, hl: ['final class NotificationFactory..};', 'Notification n = NotificationFactory.of'],
-        p: 'One factory maps the input to a concrete class and hides construction details. Callers get the `Notification` interface back. With a Java 17 `switch` over an enum or sealed type, the compiler flags the factory if a case is missing.',
+        p: 'One factory maps the input to a concrete class and hides construction details. Callers get the `Notification` interface back. With a modern Java `switch` over an enum or sealed type, the compiler flags the factory if a case is missing.',
         v: { 'classes OrderFlow knows': '1 interface' } },
       { t: 'Factory method, the GoF version', k: 'deep', show: 'cl f e s p', e: 'cl>f|of(SMS)|hot;f>s|creates|ok',
         p: 'The Gang of Four **factory method** is a hook: a base class calls an abstract `createX()` method and subclasses decide what to create (for example a `Dialog` base class with `createButton()`). The static factory above is simpler and far more common in interviews; say which one you mean.',
@@ -60,7 +60,7 @@ void showCheckout(UiFactory ui) {                    // never mixes web and mobi
         p: '`showCheckout` receives a `UiFactory` and uses it for every part. Switching the whole app to mobile is one line where the factory is chosen. JDK examples: `DocumentBuilderFactory`, JDBC\'s `Connection` creating matching `Statement`s.',
         v: { families: 'Web, Mobile', mixing: 'impossible' } },
     ],
-    tl: ['Factories centralise "which class, built how".', 'Callers receive an interface, not a concrete type.', 'Java 17 switch over enum/sealed types makes factories exhaustive.', 'GoF factory method = subclass decides what to create.', 'Abstract factory = consistent families of related objects.'],
+    tl: ['Factories centralise "which class, built how".', 'Callers receive an interface, not a concrete type.', 'A `switch` over enum/sealed types makes factories exhaustive.', 'GoF factory method = subclass decides what to create.', 'Abstract factory = consistent families of related objects.'],
     iq: [
       { q: 'Factory method vs abstract factory?', lvl: 'mid', a: 'Factory method creates one product, with the decision deferred to a subclass or a single creation method. Abstract factory is an interface with several creation methods that produce a family of related products, and each concrete factory guarantees the products match (all web widgets or all mobile widgets).' },
       { q: 'When is a factory worth it over calling `new`?', lvl: 'core', a: 'When the concrete type depends on input or configuration, when construction is complex or needs dependencies the caller should not know about, or when you want one place to add new types. For a single simple class with no variation, `new` is fine.' },

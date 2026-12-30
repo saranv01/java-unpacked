@@ -149,7 +149,7 @@
   }
 
   function footer() {
-    return `<footer class="foot"><span>${esc(CFG.name)} · ${esc(CFG.footNote || 'Java 17')} · Built for developers who want to know <em>why</em>.</span>${CFG.author ? `<span>Made by <a href="${esc(CFG.authorUrl || '#')}">${esc(CFG.author)}</a></span>` : ''}</footer>`;
+    return `<footer class="foot"><span>${esc(CFG.name)} · ${esc(CFG.footNote || 'Java')} · Built for developers who want to know <em>why</em>.</span>${CFG.author ? `<span>Made by <a href="${esc(CFG.authorUrl || '#')}">${esc(CFG.author)}</a></span>` : ''}</footer>`;
   }
 
   /* ---------------------------------------------------------- router */
@@ -191,7 +191,7 @@
     app.innerHTML = header('') + `<div class="page">
       <section class="hero">
         <div>
-          <span class="eyebrow"><i></i>${esc(HOME.eyebrow || 'Java 17')} · ${s.lessons} interactive lessons</span>
+          <span class="eyebrow"><i></i>${esc(HOME.eyebrow || 'Java')} · ${s.lessons} interactive lessons</span>
           <h1>${HOME.h1 || 'Java,<br><em>unpacked.</em>'}</h1>
           <p class="lead">${HOME.lead || 'See how Java really works. Step through animated diagrams of the JVM, the heap, HashMap buckets, the Java Memory Model and the garbage collector — one small idea at a time. Built for intermediate to advanced developers and for the interview room.'}</p>
           <div class="btns">
@@ -306,7 +306,7 @@
         const src = codeFor(Math.max(cur, 0)).replace(/^\n/, '').replace(/\s+$/, '');
         const hl = HL.lines(sts[Math.max(cur, 0)].hl, src);
         body.innerHTML = `<pre class="code ${hl.size ? 'has-hl' : ''}" id="codepre">${HL.highlight(src).map((ln, i) => `<span class="ln ${hl.has(i + 1) ? 'hl' : ''}">${ln || ' '}</span>`).join('')}</pre>
-          <div class="code-foot"><span>${esc(CFG.lang || 'Java 17')}</span><button data-act="copy">Copy</button></div>`;
+          <div class="code-foot"><span>${esc(CFG.lang || 'Java')}</span><button data-act="copy">Copy</button></div>`;
         const first = $('.ln.hl', body);
         if (first) { const pre = $('#codepre'); pre.scrollTop = Math.max(0, first.offsetTop - pre.clientHeight / 3); }
       } else if (tab === 'iq') {
