@@ -28,6 +28,7 @@ window.JU = {
     { id: 'java', label: 'Java', path: '', title: 'Java internals', blurb: 'The JVM, memory, collections, streams and concurrency, step by step.' },
     { id: 'lld', label: 'LLD', path: 'lld/', title: 'Low-level design', blurb: 'SOLID, UML, design patterns and classic machine-coding problems like parking lot, elevator and BookMyShow.' },
     { id: 'spring', label: 'Spring', path: 'spring/', title: 'Spring for development', blurb: 'Beans, dependency injection, Spring Boot auto-configuration, transactions and REST, the way they actually work.' },
+    { id: 'csharp', label: 'C#', path: 'csharp/', title: 'C# and .NET foundations', blurb: 'C# basics for Java developers, plus Windows tasks from C#: running commands, certutil, environment variables and the registry.' },
   ],
   // Screen-friendly placement: column c moves right, row r moves down.
   // One column = 52px, one row = 30px. A 3x2 box is ~2.5 cols wide, ~2.5 rows tall.

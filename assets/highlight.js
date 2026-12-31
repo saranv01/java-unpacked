@@ -1,9 +1,16 @@
-/* Minimal, dependency-free Java syntax highlighter. Returns an array of HTML lines. */
+/* Minimal, dependency-free Java syntax highlighter. Returns an array of HTML lines.
+   A track can add keywords for another language with JU.config.keywords (space separated). */
 (function () {
   const KW = new Set(('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while var record sealed permits non-sealed yield true false null module requires exports opens uses provides with to transitive').split(' '));
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const RE = /("""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(@[A-Za-z_]\w*)|(\b\d[\d_]*(?:\.\d+)?[lLfFdD]?\b|\b0x[0-9a-fA-F_]+\b)|(\bnon-sealed\b|[A-Za-z_$][\w$]*)/g;
 
+  let extraSrc = null, extra = null;
+  function isKw(t) {
+    const ks = window.JU && window.JU.config && window.JU.config.keywords;
+    if (ks !== extraSrc) { extraSrc = ks; extra = ks ? new Set(ks.split(/\s+/)) : null; }
+    return KW.has(t) || (extra ? extra.has(t) : false);
+  }
   function highlight(src) {
     let out = '', last = 0, m;
     RE.lastIndex = 0;
@@ -16,7 +23,7 @@
       else if (m[3]) cls = 'an';
       else if (m[4]) cls = 'nu';
       else if (m[5]) {
-        if (KW.has(t)) cls = 'kw';
+        if (isKw(t)) cls = 'kw';
         else if (/^[A-Z]/.test(t)) cls = 'ty';
         else if (src[RE.lastIndex] === '(') cls = 'fn';
       }

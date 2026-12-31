@@ -7,6 +7,7 @@ An interactive interview-prep site: every idea is an animated isometric diagram 
 | Java internals | `/` | 12 modules, 59 lessons |
 | Low-level design (LLD) | `/lld/` | 4 modules, 20 lessons |
 | Spring for development | `/spring/` | 3 modules, 10 lessons (foundations) |
+| C# and .NET foundations | `/csharp/` | 3 modules, 10 lessons (foundations + Windows basics) |
 
 ### Java track
 
@@ -22,6 +23,9 @@ An interactive interview-prep site: every idea is an animated isometric diagram 
 
 ### Spring track
 
+
+### C# track
+- C# basics (how .NET runs your code, value and reference types, classes, properties and records, collections and LINQ), everyday C# (exceptions and `using`, `async`/`await`, files and paths) and Windows basics from C# (running commands with `Process`, `certutil` and the certificate store, environment variables, special folders, the registry and admin checks)
 - Spring Core (IoC and dependency injection, declaring beans, scopes and lifecycle), Spring Boot (auto-configuration, configuration and profiles) and Web & Data (request flow, REST APIs, error handling, Spring Data JPA, `@Transactional`)
 - Foundations only: 50 animated steps, 19 interview questions, 10 practice questions
 
@@ -39,7 +43,7 @@ python -m http.server 8080     # or: npx serve .
 # open http://localhost:8080
 ```
 
-Opening `index.html` directly from disk also works in most browsers. The LLD track is at `http://localhost:8080/lld/` and the Spring track at `http://localhost:8080/spring/`.
+Opening `index.html` directly from disk also works in most browsers. The LLD track is at `http://localhost:8080/lld/` the Spring track at `http://localhost:8080/spring/` and the C# track at `http://localhost:8080/csharp/`.
 
 ## Deploy
 
